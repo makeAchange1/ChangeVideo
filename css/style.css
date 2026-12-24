@@ -1,0 +1,17 @@
+[hidden]{display:none!important}body{background:#000;font-size:12px;margin:0;padding:4px}
+header{display:flex;gap:16px;align-items:center;padding:4px 8px}header b{font-size:15px;color:#b4a7ff}
+#ui{display:grid;gap:4px;margin:0;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"fx mon" "prj time"}
+.panel{background:#1d1d1d;border:1px solid #2e2e2e;border-radius:4px;padding:8px;min-width:0;margin:0}
+.panel h2{font-size:12px;border-bottom:2px solid #2d8ceb;display:inline-block;margin:0 0 8px}
+#fx{grid-area:fx;max-height:62vh;overflow:auto}#mon{grid-area:mon}#prj{grid-area:prj}#time-panel{grid-area:time}
+summary{font-weight:600;padding:4px 0;cursor:pointer}label{display:block;margin-bottom:4px}fieldset{min-width:0;margin:0;padding:0}fieldset:disabled{opacity:.4}
+#stage{position:relative;display:grid;place-items:center;background:#000;min-height:240px}canvas{max-width:100%;max-height:48vh;touch-action:none}#empty{position:absolute}
+.bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:4px 0}#time{font:16px monospace;color:#2d8ceb;margin-right:auto}
+.track{display:flex;margin-bottom:2px}.track>i{width:30px;flex:none;font-style:normal;color:#999}.lane{position:relative;flex:1;display:flex;height:34px;background:#141414;overflow:hidden}
+.lane button{height:34px;border:1px solid #000;color:#fff;background:#4b6ea8;overflow:hidden;white-space:nowrap;padding:0 4px;text-align:left}
+#v2 button{position:absolute;background:#8a4fa0}#a1{background:#141414;color:#9fe0b4;padding:6px}.lane button.on{border:2px solid #fff}#seek{padding-left:30px}
+
+.tour-block{position:fixed;inset:0;z-index:999}
+.tour-on{position:relative;z-index:1000;box-shadow:0 0 0 3px #ffc107,0 0 0 9999px #000b}
+.tour-card{position:fixed;z-index:1001;bottom:16px;left:50%;transform:translateX(-50%);width:min(420px,92vw);max-height:45vh;overflow:auto;background:#26262c;border:1px solid #ffc107;border-radius:10px;padding:16px;font-size:14px}
+.tour-card.top{top:16px;bottom:auto}

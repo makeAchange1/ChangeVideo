@@ -1,46 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Editor | ChangeWorks</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;color:#172033;background:#fff}section{border-top:1px solid #ccd;padding:12px 0}input,select,button{font:inherit;margin:4px 4px 4px 0;padding:6px 10px;max-width:100%}button{background:#1d4ed8;color:#fff;border:0;border-radius:6px;cursor:pointer}button:disabled{opacity:.5}iframe,canvas{width:100%}iframe{height:480px}a{color:#1d4ed8}</style></head><body><a href="https://makeachange1.github.io/ChangeWorks-Softwares/">Back to ChangeWorks</a><h1>Video Editor</h1>
-<p>Trim, add a filter and a caption. Your video stays on your device.</p>
-<input type="file" id="file" accept="video/*">
-<video id="v" playsinline hidden></video>
-<canvas id="c" width="640" height="360"></canvas>
-<section><label>Start (sec) <input id="start" type="number" value="0" min="0" step="0.1"></label><label>End (sec) <input id="end" type="number" value="10" min="0" step="0.1"></label></section>
-<section><select id="filter"><option value="none">No filter</option><option value="grayscale(1)">Black and white</option><option value="sepia(1)">Sepia</option><option value="brightness(1.3)">Brighter</option></select><input id="cap" placeholder="Caption"></section>
-<button id="go" disabled>Export video</button> <a id="dl" hidden>Download video</a>
-<p id="msg" role="status">Choose a video to begin.</p>
-<script>
-const $=id=>document.getElementById(id),v=$('v'),c=$('c'),g=c.getContext('2d');
-let audio,dest,busy=false;
-$('file').onchange=e=>{if(e.target.files[0])v.src=URL.createObjectURL(e.target.files[0]);};
-v.onloadeddata=()=>{c.width=v.videoWidth;c.height=v.videoHeight;$('end').value=v.duration.toFixed(1);$('go').disabled=false;$('msg').textContent='Ready.';};
-v.onerror=()=>{$('msg').textContent='This browser cannot play that file. Try an MP4.';};
-function draw(){
-  if(v.readyState>1){
-    g.filter=$('filter').value;g.drawImage(v,0,0,c.width,c.height);g.filter='none';
-    g.font=`bold ${c.height/14}px sans-serif`;g.textAlign='center';g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=4;
-    g.strokeText($('cap').value,c.width/2,c.height*.9);g.fillText($('cap').value,c.width/2,c.height*.9);
-  }
-  requestAnimationFrame(draw);
-}
-draw();
-$('start').onchange=()=>{if(!busy)v.currentTime=+$('start').value;};
-$('go').onclick=async()=>{
-  const a=+$('start').value,b=Math.min(+$('end').value,v.duration);
-  if(!(a>=0&&b>a)){$('msg').textContent='End must be after start.';return;}
-  busy=true;$('go').disabled=true;$('dl').hidden=true;
-  try{
-    if(!audio){audio=new AudioContext();dest=audio.createMediaStreamDestination();
-      const s=audio.createMediaElementSource(v);s.connect(dest);s.connect(audio.destination);}
-    await audio.resume();
-    if(Math.abs(v.currentTime-a)>.05)await new Promise(r=>{v.onseeked=r;v.currentTime=a;});
-    const stream=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
-    const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-    const rec=new MediaRecorder(stream,{mimeType:type}),chunks=[];
-    rec.ondataavailable=e=>chunks.push(e.data);
-    rec.onstop=()=>{$('dl').href=URL.createObjectURL(new Blob(chunks,{type}));$('dl').download='edited.'+type.split('/')[1];
-      $('dl').hidden=false;$('go').disabled=false;busy=false;$('msg').textContent='Export finished.';};
-    await v.play();rec.start();
-    $('msg').textContent='Exporting in real time. Keep this tab open and visible.';
-    const t=setInterval(()=>{if(v.currentTime>=b||v.ended){clearInterval(t);v.pause();rec.stop();}},50);
-  }catch(e){busy=false;$('go').disabled=false;$('msg').textContent='Export failed: '+e.message;}
-};
-</script></body></html>
+<!doctype html><html lang="en" data-bs-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Video Editor | ChangeWorks</title>
+<link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"><link href="css/layout.css" rel="stylesheet"></head><body>
+<header><b>ChangeVideo</b><span>Editing</span><span class="me-auto"></span><a id="dl" class="btn btn-success" hidden>Download video</a><button class="btn btn-sm btn-primary" id="exp">Export video</button></header>
+<fieldset id="ui">
+<section class="panel" id="fx"><h2>Effect Controls</h2>
+<details open><summary>Video clip</summary><fieldset id="props"><b id="count">Selected clip</b></fieldset></details>
+<details><summary>Overlay layer and mask</summary><fieldset id="lprops" disabled><label>Start (sec)<input type="range" class="form-range" id="l_start" min="0" max="600" step="0.1" value="0"></label><label>Duration (sec)<input type="range" class="form-range" id="l_dur" min="0.5" max="600" step="0.1" value="5"></label><label>Scale %<input type="range" class="form-range" id="l_scale" min="5" max="100" step="1" value="40"></label><label>Opacity %<input type="range" class="form-range" id="l_op" min="0" max="100" step="1" value="100"></label><label>Blend<select class="form-select form-select-sm" id="l_blend"><option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="difference">Difference</option></select></label><label>Mask<select class="form-select form-select-sm" id="l_mask"><option value="none">None</option><option value="ellipse">Ellipse</option><option value="rect">Rectangle</option></select></label><label>Mask size %<input type="range" class="form-range" id="l_msize" min="10" max="100" step="1" value="80"></label><label>Feather<input type="range" class="form-range" id="l_feather" min="0" max="60" step="1" value="0"></label><label>Invert mask<select class="form-select form-select-sm" id="l_inv"><option value="0">No</option><option value="1">Yes</option></select></label><button class="btn btn-sm btn-outline-danger" id="l_del">Remove layer</button></fieldset></details>
+<details><summary>Audio effects</summary><label><input type="checkbox" id="nr"> Noise reduction</label><label>Noise gate threshold<input type="range" class="form-range" id="gate" min="0" max="0.1" step="0.005" value="0.015"></label><label>Bass dB<input type="range" class="form-range" id="bass" min="-15" max="15" step="1" value="0"></label><label>Mid dB<input type="range" class="form-range" id="mid" min="-15" max="15" step="1" value="0"></label><label>Treble dB<input type="range" class="form-range" id="treble" min="-15" max="15" step="1" value="0"></label><label><input type="checkbox" id="comp"> Compressor</label></details>
+<details><summary>Caption</summary><input class="form-control form-control-sm" id="cap" placeholder="Type a caption"><select class="form-select form-select-sm" id="cpos"><option value="0.9">Bottom</option><option value="0.5">Middle</option><option value="0.12">Top</option></select></details></section>
+<section class="panel" id="mon"><h2>Program Monitor</h2><div id="stage"><canvas id="c" width="1280" height="720"></canvas><label id="empty" class="btn btn-outline-primary" for="files">Import or drop videos</label></div>
+<div class="bar"><span id="time"></span><button class="btn btn-warning btn-sm" id="play" title="Space">▶ Play</button><button class="btn btn-outline-light btn-sm" id="undo">↶ Undo</button><button class="btn btn-outline-light btn-sm" id="redo">↷ Redo</button></div></section>
+<section class="panel" id="prj"><h2>Project</h2>
+<label class="btn btn-sm btn-primary w-100">Import videos<input type="file" id="files" accept="video/*" multiple hidden></label>
+<label class="btn btn-sm btn-outline-primary w-100">Add image or video overlay<input type="file" id="over" accept="image/*,video/*" multiple hidden></label>
+<label>Music<input class="form-control form-control-sm" type="file" id="song" accept="audio/*"></label><label>Music volume<input type="range" class="form-range" id="mvol" max="1" step="0.05" value="0.3"></label>
+<details><summary>Export settings</summary><select class="form-select form-select-sm" id="ar"><option value="1.7778">16:9 landscape</option><option value="0.5625">9:16 vertical</option><option value="1">1:1 square</option><option value="0.8">4:5 portrait</option></select><select class="form-select form-select-sm" id="res"><option>480</option><option selected>720</option><option>1080</option></select><select class="form-select form-select-sm" id="fps"><option>24</option><option selected>30</option><option>60</option></select><select class="form-select form-select-sm" id="fmt"></select></details></section>
+<section class="panel" id="time-panel"><h2>Timeline</h2>
+<div class="bar"><button class="btn btn-outline-light btn-sm" id="split" title="S">✂ Split</button><button class="btn btn-outline-light btn-sm" id="del" title="Delete">Delete</button><button class="btn btn-outline-light btn-sm" id="left" aria-label="Move left">◀</button><button class="btn btn-outline-light btn-sm" id="right" aria-label="Move right">▶</button><button class="btn btn-outline-light btn-sm" id="dup">Duplicate</button><button class="btn btn-outline-light btn-sm" id="all">Select all</button></div>
+<input type="range" class="form-range" id="seek" value="0" step="0.01" max="0" aria-label="Playhead">
+<div class="track"><i>V2</i><div class="lane" id="v2"></div></div><div class="track"><i>V1</i><div class="lane" id="tl"></div></div><div class="track"><i>A1</i><div class="lane" id="a1">No music</div></div></section>
+</fieldset>
+<p id="msg" role="status">Import a video to begin. Drag an overlay on the monitor to move it.</p>
+<script src="js/app.js"></script><script src="js/features.js"></script><script src="js/pro.js"></script><script src="vendor/mediabunny/mediabunny.min.js"></script><script src="js/fast.js"></script><script src="js/music.js"></script><script src="js/perf.js"></script><script src="js/layout.js"></script><script src="js/tour.js"></script></body></html>
