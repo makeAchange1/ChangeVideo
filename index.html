@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Editor | ChangeWorks</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;color:#172033;background:#fff}section{border-top:1px solid #ccd;padding:12px 0}input,select,button{font:inherit;margin:4px 4px 4px 0;padding:6px 10px;max-width:100%}button{background:#1d4ed8;color:#fff;border:0;border-radius:6px;cursor:pointer}button:disabled{opacity:.5}iframe,canvas{width:100%}iframe{height:480px}a{color:#1d4ed8}</style></head><body><a href="https://makeachange1.github.io/ChangeWorks-Softwares/">Back to ChangeWorks</a><h1>Video Editor</h1>
+<p>Trim, add a filter and a caption. Your video stays on your device.</p>
+<input type="file" id="file" accept="video/*">
+<video id="v" playsinline hidden></video>
+<canvas id="c" width="640" height="360"></canvas>
+<section><label>Start (sec) <input id="start" type="number" value="0" min="0" step="0.1"></label><label>End (sec) <input id="end" type="number" value="10" min="0" step="0.1"></label></section>
+<section><select id="filter"><option value="none">No filter</option><option value="grayscale(1)">Black and white</option><option value="sepia(1)">Sepia</option><option value="brightness(1.3)">Brighter</option></select><input id="cap" placeholder="Caption"></section>
+<button id="go" disabled>Export video</button> <a id="dl" hidden>Download video</a>
+<p id="msg" role="status">Choose a video to begin.</p>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),c=$('c'),g=c.getContext('2d');
+let audio,dest,busy=false;
+$('file').onchange=e=>{if(e.target.files[0])v.src=URL.createObjectURL(e.target.files[0]);};
+v.onloadeddata=()=>{c.width=v.videoWidth;c.height=v.videoHeight;$('end').value=v.duration.toFixed(1);$('go').disabled=false;$('msg').textContent='Ready.';};
+v.onerror=()=>{$('msg').textContent='This browser cannot play that file. Try an MP4.';};
+function draw(){
+  if(v.readyState>1){
+    g.filter=$('filter').value;g.drawImage(v,0,0,c.width,c.height);g.filter='none';
+    g.font=`bold ${c.height/14}px sans-serif`;g.textAlign='center';g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=4;
+    g.strokeText($('cap').value,c.width/2,c.height*.9);g.fillText($('cap').value,c.width/2,c.height*.9);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+$('start').onchange=()=>{if(!busy)v.currentTime=+$('start').value;};
+$('go').onclick=async()=>{
+  const a=+$('start').value,b=Math.min(+$('end').value,v.duration);
+  if(!(a>=0&&b>a)){$('msg').textContent='End must be after start.';return;}
+  busy=true;$('go').disabled=true;$('dl').hidden=true;
+  try{
+    if(!audio){audio=new AudioContext();dest=audio.createMediaStreamDestination();
+      const s=audio.createMediaElementSource(v);s.connect(dest);s.connect(audio.destination);}
+    await audio.resume();
+    if(Math.abs(v.currentTime-a)>.05)await new Promise(r=>{v.onseeked=r;v.currentTime=a;});
+    const stream=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+    const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    const rec=new MediaRecorder(stream,{mimeType:type}),chunks=[];
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{$('dl').href=URL.createObjectURL(new Blob(chunks,{type}));$('dl').download='edited.'+type.split('/')[1];
+      $('dl').hidden=false;$('go').disabled=false;busy=false;$('msg').textContent='Export finished.';};
+    await v.play();rec.start();
+    $('msg').textContent='Exporting in real time. Keep this tab open and visible.';
+    const t=setInterval(()=>{if(v.currentTime>=b||v.ended){clearInterval(t);v.pause();rec.stop();}},50);
+  }catch(e){busy=false;$('go').disabled=false;$('msg').textContent='Export failed: '+e.message;}
+};
+</script></body></html>
