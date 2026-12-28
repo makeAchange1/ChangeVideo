@@ -31,7 +31,7 @@ function keyOut(){
 }
 function drawTitles(){
   const t=now();g.font=`bold ${c.height/16}px sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#000';g.fillStyle='#fff';
-  for(const x of titles)if(t>=x.start&&t<x.start+x.dur){g.strokeText(x.text,c.width/2,c.height*.8);g.fillText(x.text,c.width/2,c.height*.8);}
+  for(const x of titles)if(t>=x.start&&t<x.start+x.dur){g.font=`bold ${c.height/16*(x.size??1)}px sans-serif`;const px=c.width*(x.x??.5),py=c.height*(x.y??.8);g.strokeText(x.text,px,py);g.fillText(x.text,px,py);}
 }
 function trim(e,i,side){
   e.preventDefault();e.stopPropagation();e.target.parentNode.draggable=false;stop();

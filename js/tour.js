@@ -8,7 +8,7 @@ const steps=[
   ['#time-panel','Timeline: tracks and saving','V2 holds overlays, V1 shows clips with waveforms and A1 shows music. Record a voiceover from the playhead. Your work auto-saves in this browser; New project erases it.'],
   ['#fx','Clip and overlay controls','Set clip trim, speed, volume, fades, colour, rotation and transitions. Overlays have timing, opacity, blend, masks, green screen and keyframes.'],
   ['#fx','Sound, text and colour','Use noise reduction, tone controls and the compressor. Add a caption, timed titles or English auto-captions, and grade with curves or a .cube LUT.'],
-  ['header','Export','Press Fast export, or Export video if your browser does not support it, then press Download video. The Guide button replays this tour.']];
+  ['header','Export','Press Export, wait for it to finish, then press Download video. The Guide button replays this tour.']];
 const block=document.createElement('div'),card=document.createElement('div');
 block.className='tour-block';card.className='tour-card';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','tour-title');
 card.innerHTML='<h5 id="tour-title"></h5><p></p><div class="d-flex gap-2 align-items-center"><small class="me-auto"></small><button class="btn btn-sm btn-link" data-a="skip">Skip</button><button class="btn btn-sm btn-outline-light" data-a="back">Back</button><button class="btn btn-sm btn-warning" data-a="next"></button></div>';
