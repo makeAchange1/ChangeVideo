@@ -22,3 +22,27 @@ header{padding:4px 4px 8px}header b{font-size:17px}
   input,select{font-size:16px!important}
 }
 @media(pointer:coarse){.btn{min-height:40px}.lane,.lane button{height:52px}#tl button span{width:18px!important}input[type=checkbox]{width:20px;height:20px}}
+#mon{min-width:0}#mon #seek{width:100%!important;padding:0}
+#scroll{overflow-x:auto}#inner{position:relative;width:100%}
+#inner .track>i{position:sticky;left:0;z-index:3;background:var(--card)}
+#ruler{position:relative;height:22px;margin-left:30px;cursor:pointer;touch-action:none;border-bottom:1px solid #444;overflow:hidden}
+#ruler span{position:absolute;bottom:0;border-left:1px solid #666;padding-left:3px;font-size:10px;color:#999;pointer-events:none}
+#head{position:absolute;top:0;bottom:0;width:2px;background:#ff4d4d;pointer-events:none;z-index:2}
+#selbox{position:absolute;border:2px dashed #fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+#inline{position:absolute;bottom:8px;width:90%;z-index:4}
+.toast-msg{position:fixed;left:50%;top:10px;transform:translate(-50%,-200%);z-index:900;max-width:min(560px,94vw);margin:0;padding:10px 16px;border-radius:10px;background:#26262e;border:1px solid var(--accent);transition:transform .25s;visibility:hidden;cursor:pointer}
+.toast-msg.on{transform:translate(-50%,0);visibility:visible}
+#empty{font-size:18px;padding:18px 26px;border-style:dashed}
+@media(max-width:699px){.toast-msg{top:auto;bottom:92px;width:92vw;transform:translate(-50%,200%)}.toast-msg.on{transform:translate(-50%,0)}}
+#scroll{max-height:34vh;overflow:auto}#ruler{position:sticky;top:0;background:var(--card);z-index:4}
+.extra .lane button{position:absolute;background:#8a4fa0;touch-action:none;cursor:grab;padding:0 14px}.extra em{font-style:normal;pointer-events:none}
+.edge{position:absolute;top:0;bottom:0;width:10px;background:#fff8;cursor:ew-resize}.edge.l{left:0}.edge.r{right:0}
+.grip{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--accent);pointer-events:auto;touch-action:none}
+.grip.size{right:-11px;bottom:-11px;cursor:nwse-resize}.grip.spin{left:calc(50% - 11px);top:-30px;cursor:grab}
+#stage{overflow:hidden}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:#888;margin-top:-4px}.scale b{color:#fff;font-size:12px}
+#fx output{display:none}
+#ring{position:absolute;border:2px solid #fff;box-shadow:0 0 0 1px #000;border-radius:50%;pointer-events:none;z-index:5}
+#flags{position:absolute;left:0;right:0;top:0;height:0;z-index:6}#flags button{position:absolute;top:0;transform:translateX(-2px);background:none;border:0;color:#ffd23f;padding:0;line-height:1}
+.wheel{width:80px;height:80px;cursor:crosshair;touch-action:none}
+.brand{display:flex;align-items:center;gap:8px}

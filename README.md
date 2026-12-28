@@ -13,6 +13,19 @@ Browser video editor. No build step and no server code.
 - css/layout.css, js/layout.js - tool bar layout for phone, tablet and desktop
 - js/music.js - free music search (Openverse)
 - js/perf.js - touch reordering and lighter preview
+- js/canvas.js - timeline zoom and preview editing
+- js/ux.js - messages, tooltips and single Export button
+- js/overlay.js - overlay controls, cropping, background removal, tracks
+- vendor/mediapipe/ - background removal (Apache-2.0)
+- js/brush.js - live sliders, erase/restore brush, background remover
+- js/anim.js - text animations and transitions
+- js/extra.js - track controls, markers, effects, split screen, subtitles, export options
+- js/more.js - audio tools, masks, fonts, scenes, shortcuts, projects
+- js/create.js - freeze, reverse, speed ramp, shapes, GIFs, logo
+- js/studio.js - keyframes, colour, masks, shaders, adjustment layers, templates, formats
+- vendor/gifenc/ (MIT), vendor/lamejs/ (LGPL-3.0) - GIF and MP3 encoders
+- js/smart.js - auto-reframe, silence removal, text editing, stock media
+- assets/ - app icon (SVG, PNG, ICO)
 - vendor/bootstrap/ - Bootstrap 5.3.3 (MIT licence)
 
 ## Run locally

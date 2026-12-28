@@ -6,7 +6,7 @@ const btn=(id,text)=>`<button class="btn btn-sm btn-outline-light w-100 mb-1" id
 function at(l,t){
   const K=l.keys;if(!K?.length)return l;const r=t-l.start;
   const i=K.findIndex(k=>k.t>r);if(i===0)return K[0];if(i<0)return K[K.length-1];
-  const a=K[i-1],b=K[i],p=(r-a.t)/(b.t-a.t),o={};for(const n of ['x','y','scale','op'])o[n]=a[n]+(b[n]-a[n])*p;return o;
+  const a=K[i-1],b=K[i],q=(r-a.t)/(b.t-a.t),p=l.ease==='in'?q*q:l.ease==='out'?1-(1-q)**2:l.ease==='both'?q*q*(3-2*q):q,o={};for(const n of ['x','y','scale','op'])o[n]=a[n]+(b[n]-a[n])*p;return o;
 }
 function keyChange(l,change){
   const t=Math.max(0,Math.round((now()-l.start)*10)/10),{x,y,scale,op}=at(l,l.start+t);
@@ -64,7 +64,7 @@ let mic;
 $('voice').onclick=async()=>{
   if(mic){mic.stop();return;}
   if(!clips.length)return;
-  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch{$('msg').textContent='Allow microphone access to record.';return;}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:$('micsel').value?{deviceId:{exact:$('micsel').value}}:true});}catch{$('msg').textContent='Allow microphone access to record.';return;}
   const chunks=[],start=now();let began;mic=new MediaRecorder(stream);
   mic.ondataavailable=e=>chunks.push(e.data);
   mic.onstop=()=>{
