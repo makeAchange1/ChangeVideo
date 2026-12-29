@@ -26,6 +26,8 @@ Browser video editor. No build step and no server code.
 - vendor/gifenc/ (MIT), vendor/lamejs/ (LGPL-3.0) - GIF and MP3 encoders
 - js/smart.js - auto-reframe, silence removal, text editing, stock media
 - assets/ - app icon (SVG, PNG, ICO)
+- js/session.js - resume session, animation preview, touch-safe sliders
+- js/compat.js, js/fixes.js - Safari fallback and limitation fixes
 - vendor/bootstrap/ - Bootstrap 5.3.3 (MIT licence)
 
 ## Run locally

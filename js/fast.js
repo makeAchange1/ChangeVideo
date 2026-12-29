@@ -34,8 +34,8 @@ window.mixAudio=mix;async function mix(){
     if(f){v.gain.setValueAtTime(0,when);v.gain.linearRampToValueAtTime(vol,when+f);v.gain.setValueAtTime(vol,when+length-f);v.gain.linearRampToValueAtTime(0,when+length);}
     const sp=ctx.createStereoPanner();sp.pan.value=pan;if(curve){v.gain.cancelScheduledValues(0);v.gain.setValueAtTime(curve[0][1],when);for(const [t,val] of curve)v.gain.linearRampToValueAtTime(val,Math.max(when,t));}s.connect(v).connect(sp).connect(to);s.start(when,offset,dur);
   };
-  for(const [i,k] of clips.entries()){const b=await buffer(media[k.m].file);if(b&&!capBox.v1mute)play(b,input,before(i),k.in,k.out-k.in,k.speed,k.vol*(capBox.v1vol??100)/100,k.fade,len(k),(capBox.v1pan||0)/100,k.keys?.map(q=>[before(i)+q.t,q.vol*(capBox.v1vol??100)/100]));}
-  for(const l of layers){const m=lm[l.s];if(m.img||l.mute||l.start>=total())continue;const b=await buffer(m.file);if(b)play(b,input,l.start,l.off||0,l.dur*(l.rate||1),l.rate||1,l.vol??1,0,0,l.pan||0);}
+  for(const [i,k] of clips.entries()){const b=await buffer(media[k.m].file);if(b&&!capBox.v1mute)play(shapeAudio(ctx,b,k.in,k.out-k.in,k.speed),input,before(i),0,len(k),1,k.vol*(capBox.v1vol??100)/100,k.fade,len(k),(capBox.v1pan||0)/100,k.keys?.map(q=>[before(i)+q.t,q.vol*(capBox.v1vol??100)/100]));}
+  for(const l of layers){const m=lm[l.s];if(m.img||l.mute||l.start>=total())continue;const b=await buffer(m.file);if(b)play(shapeAudio(ctx,b,l.off||0,l.dur*(l.rate||1),l.rate||1),input,l.start,0,l.dur,1,l.vol??1,0,0,l.pan||0);}
   if(song){const b=await buffer(song);if(b){const s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=b;s.loop=true;v.gain.value=+$('mvol').value;const sp=ctx.createStereoPanner();sp.pan.value=(capBox.mpan||0)/100;s.connect(v).connect(sp).connect(ctx.destination);s.start();
     if($('duck').checked)for(const k of [...clips.map((k,i)=>({f:media[k.m].file,at:before(i),in:k.in,d:len(k),r:k.speed,on:!capBox.v1mute&&k.vol>0})),...layers.filter(l=>!lm[l.s].img&&!l.mute).map(l=>({f:lm[l.s].file,at:l.start,in:l.off||0,d:l.dur,r:l.rate||1,on:true}))]){
       const a=k.on&&await buffer(k.f);if(!a)continue;const d=a.getChannelData(0),sr=a.sampleRate;
