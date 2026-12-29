@@ -84,9 +84,10 @@ $('cc').onclick=async()=>{
   const k=clips[sel];if(!k)return;stop();$('cc').disabled=true;
   try{
     $('msg').textContent='Loading the speech model and transcribing. This can take a few minutes.';
-    if(!whisper){const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');whisper=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny.en');}
+    const lang=$('cc_lang')?.value||'english',model=lang==='english'?'Xenova/whisper-tiny.en':'Xenova/whisper-tiny';
+    if(!whisper||whisper.id!==model){const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');whisper=await pipeline('automatic-speech-recognition',model);whisper.id=model;}
     const a=await decode(media[k.m].file,16000),audio=a.getChannelData(0).slice(k.in*16000,k.out*16000);
-    const {chunks}=await whisper(audio,{return_timestamps:true,chunk_length_s:30,stride_length_s:5});
+    const {chunks}=await whisper(audio,{return_timestamps:true,chunk_length_s:30,stride_length_s:5,...(lang==='english'?{}:{language:lang,task:'transcribe'})});
     const i=clips.indexOf(k);if(i<0)return;
     edit(()=>chunks.forEach(({text,timestamp:[s,e]})=>titles.push({text:text.trim(),start:before(i)+s/k.speed,dur:((e??k.out-k.in)-s)/k.speed})),true);
     $('msg').textContent=`Added ${chunks.length} captions. Check them under Timed titles.`;

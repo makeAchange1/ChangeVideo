@@ -37,7 +37,7 @@ function overlays(t){
     const cr=l.crop||[0,0,0,0],src=window.prepared?prepared(l,v):l.bg?cutout(v):v,W=src.videoWidth||src.naturalWidth||src.width,H=src.videoHeight||src.naturalHeight||src.height,sw=W*(1-cr[0]-cr[2]),sh=H*(1-cr[1]-cr[3]);
     const w=c.width*a.scale/100,h=w*sh/sw,x=a.x*c.width,y=a.y*c.height;
     if(off.width!==c.width||off.height!==c.height){off.width=c.width;off.height=c.height;}
-    og.globalCompositeOperation='source-over';og.filter='none';og.clearRect(0,0,off.width,off.height);og.save();og.translate(x,y);og.rotate((l.rot||0)*Math.PI/180);og.scale(l.flip?-1:1,1);if(W)og.drawImage(src,cr[0]*W,cr[1]*H,sw,sh,-w/2,-h/2,w,h);og.restore();if(l.col)dropColour(l.col,l.tol||60);
+    og.globalCompositeOperation='source-over';og.filter='none';og.clearRect(0,0,off.width,off.height);og.save();og.translate(x,y);og.rotate((l.rot||0)*Math.PI/180);og.scale(l.flip?-1:1,1);if(W)og.drawImage(src,cr[0]*W,cr[1]*H,sw,sh,-w/2,-h/2,w,h);og.restore();if(l.col)dropColour(l.col,l.tol||60,l.soft||0);
     if(l.key)keyOut();if(l.spill)despill();
     if(l.mask!=='none'){const mw=w*l.msize/100,mh=h*l.msize/100;og.globalCompositeOperation=l.inv?'destination-out':'destination-in';og.filter=`blur(${l.feather}px)`;og.beginPath();
       l.mask==='rect'?og.rect(x-mw/2,y-mh/2,mw,mh):og.ellipse(x,y,mw/2,mh/2,0,0,7);og.fill();}
@@ -154,8 +154,8 @@ onkeydown=e=>{if($('ui').disabled||e.ctrlKey||e.metaKey||/INPUT|SELECT|BUTTON/.t
   if(key===' '||key==='k'){e.preventDefault();toggle();}else if(key==='s')$('split').click();else if(key==='delete')$('del').click();
   else if(key==='j'||key==='l'){const t=now()+(key==='j'?-5:5);stop();seek(Math.max(0,Math.min(total(),t)));}};
 render();draw();
-function dropColour(hex,tol){
+function dropColour(hex,tol,soft){
   const d=og.getImageData(0,0,off.width,off.height),a=d.data,n=parseInt(hex.slice(1),16),r=n>>16,gr=n>>8&255,b=n&255,t=tol*tol;
-  for(let i=0;i<a.length;i+=4)if(a[i+3]&&(a[i]-r)**2+(a[i+1]-gr)**2+(a[i+2]-b)**2<t)a[i+3]=0;
+  for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const d2=(a[i]-r)**2+(a[i+1]-gr)**2+(a[i+2]-b)**2;if(d2<t)a[i+3]=0;else if(soft&&d2<(tol+soft)**2)a[i+3]*=(Math.sqrt(d2)-tol)/soft;}
   og.putImageData(d,0,0);
 }

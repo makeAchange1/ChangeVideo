@@ -77,4 +77,4 @@ async function restore(){
 $('fresh').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to erase';return;}
   clearInterval(timer);await tx('readwrite',s=>s.delete('now'));location.reload();};
 let timer;$('ui').disabled=true;render();
-restore().then(()=>{timer=setInterval(save,3000);}).catch(()=>{$('msg').textContent='Could not restore the saved project, so auto-save is off. Use New project to reset.';}).finally(()=>$('ui').disabled=false);
+window.restored=restore().then(()=>{timer=setInterval(save,3000);}).catch(()=>{$('msg').textContent='Could not restore the saved project, so auto-save is off. Use New project to reset.';}).finally(()=>$('ui').disabled=false);

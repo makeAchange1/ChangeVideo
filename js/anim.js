@@ -39,6 +39,7 @@ const copy=(to,from,w=from.width,h=from.height)=>{if(to.width!==w||to.height!==h
 window.trans=function(){
   const k=clips[cur],p=(el().currentTime-k.in)/k.speed/Math.min(k.trd||.8,len(k));
   if(cur!==shown){copy(old,prev);shown=cur;}
+  if(old.width)window.liveOld?.(old);
   if(!k.tr||!cur||p<0||p>=1||!old.width){if(!el().seeking)copy(prev,c);return;}
   const W=c.width,H=c.height,R=Math.hypot(W,H)/2,q=1-p,put=(img,x=0,y=0)=>g.drawImage(img,x,y,W,H);
   const zoom=(s,a,r=0)=>{g.globalAlpha=a;g.translate(W/2,H/2);g.rotate(r);g.scale(s,s);g.drawImage(old,-W/2,-H/2,W,H);};

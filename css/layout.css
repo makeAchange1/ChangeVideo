@@ -46,3 +46,4 @@ header{padding:4px 4px 8px}header b{font-size:17px}
 #flags{position:absolute;left:0;right:0;top:0;height:0;z-index:6}#flags button{position:absolute;top:0;transform:translateX(-2px);background:none;border:0;color:#ffd23f;padding:0;line-height:1}
 .wheel{width:80px;height:80px;cursor:crosshair;touch-action:none}
 .brand{display:flex;align-items:center;gap:8px}
+@media(pointer:coarse){input[type=range]{touch-action:pan-y}#fx input[type=range]{height:34px}}
