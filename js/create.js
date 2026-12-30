@@ -15,7 +15,8 @@ async function bake(k,dur,map,{reverse=false,sound=true,name}){
   let samples=null,as=null;
   if(sound){try{const ctx=new AudioContext({sampleRate:48000}),a=await ctx.decodeAudioData(await file.arrayBuffer());ctx.close();
     samples=new AudioBuffer({length:Math.ceil(dur*48000),numberOfChannels:a.numberOfChannels,sampleRate:48000});
-    for(let ch=0;ch<a.numberOfChannels;ch++){const from=a.getChannelData(ch),to=samples.getChannelData(ch);for(let i=0;i<to.length;i++)to[i]=from[Math.floor(map(i/48000)*48000)]||0;}
+    for(let ch=0;ch<a.numberOfChannels;ch++){const from=a.getChannelData(ch),to=samples.getChannelData(ch);const source=reverse?from.slice().reverse():from,place=t=>reverse?from.length-1-map(t)*48000:map(t)*48000;
+      to.set(stretchAudio(source,to.length,n=>Math.max(0,place(n*512/48000))));}
     as=new M.AudioBufferSource({codec:await M.getFirstEncodableAudioCodec(mp4?['aac','opus']:['opus']),bitrate:M.QUALITY_HIGH});out_.addAudioTrack(as);}catch{samples=null;}}
   await out_.start();if(samples)await as.add(samples);
   const total_=Math.max(1,Math.round(dur*FPS)),sink=new M.CanvasSink(track,{...size,fit:'fill'}),chunk=reverse?15:total_;

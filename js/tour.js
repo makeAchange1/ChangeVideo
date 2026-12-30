@@ -1,14 +1,11 @@
 // First-visit guided tour. Remembered in localStorage, so no cookies are needed.
 (()=>{
 const steps=[
-  [null,'Welcome to ChangeVideo','This short tour shows what each area does. Your videos stay on your device.'],
-  ['#rail','Tool bar','Pick a tool to see only its controls: Media, Clip, Overlay, Text, Audio, Colour and Settings. Start with Media to import videos.'],
-  ['#mon','Program monitor','Preview your edit, play or pause, undo and redo. Drag a selected overlay here to move it. Keys: Space or K plays, J and L jump 5 seconds.'],
-  ['#time-panel','Timeline: editing','Split, delete, move, duplicate and select several clips. Drag clips to reorder them and drag their edges to trim, with snapping to the playhead. Zoom in for detail.'],
-  ['#time-panel','Timeline: tracks and saving','V2 holds overlays, V1 shows clips with waveforms and A1 shows music. Record a voiceover from the playhead. Your work auto-saves in this browser; New project erases it.'],
-  ['#fx','Clip and overlay controls','Set clip trim, speed, volume, fades, colour, rotation and transitions. Overlays have timing, opacity, blend, masks, green screen and keyframes.'],
-  ['#fx','Sound, text and colour','Use noise reduction, tone controls and the compressor. Add a caption, timed titles or English auto-captions, and grade with curves or a .cube LUT.'],
-  ['header','Export','Press Export, wait for it to finish, then press Download video. The Guide button replays this tour.']];
+  [null,'Welcome to ChangeVideo','Make a video in three steps: add, edit, export. Your videos stay on your device.'],
+  ['#mon','1. Add and preview','Tap “Add your videos”. Play here, drag text or stickers to move them, and undo any mistake.'],
+  ['#time-panel','2. Cut on the timeline','Split, delete and copy clips. Drag a clip to reorder it or its edges to trim. “More” has zoom, markers and voiceover.'],
+  ['#rail','Tools','Pick Media, Edit, Overlay, Text, Audio, Filters or Project. Then choose a category at the top of the panel.'],
+  ['header','3. Export','Press Export, wait for it to finish, then press Download video. Guide replays this tour.']];
 const block=document.createElement('div'),card=document.createElement('div');
 block.className='tour-block';card.className='tour-card';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','tour-title');
 card.innerHTML='<h5 id="tour-title"></h5><p></p><div class="d-flex gap-2 align-items-center"><small class="me-auto"></small><button class="btn btn-sm btn-link" data-a="skip">Skip</button><button class="btn btn-sm btn-outline-light" data-a="back">Back</button><button class="btn btn-sm btn-warning" data-a="next"></button></div>';

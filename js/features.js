@@ -63,7 +63,7 @@ const element=(file,tag)=>new Promise((ok,no)=>{const n=document.createElement(t
 async function save(){
   const settings=SET.map(i=>$(i).value),state=snap(),sig=state+settings+media.length+lm.length+(song?.name||'');
   if(rec||sig===saved)return;
-  try{await tx('readwrite',s=>s.put({state,settings,song,lut,media:media.map(m=>m.file),lm:lm.map(m=>m.file)},'now'));saved=sig;}
+  try{await tx('readwrite',s=>s.put({past:past.slice(-50),future:future.slice(-50),state,settings,song,lut,media:media.map(m=>m.file),lm:lm.map(m=>m.file)},'now'));saved=sig;}
   catch{$('msg').textContent='Auto-save failed. The browser may be out of storage space.';}
 }
 async function restore(){
@@ -72,7 +72,7 @@ async function restore(){
   for(const f of p.lm){const img=f.type.startsWith('image/');lm.push({el:await element(f,img?'img':'video'),name:f.name,file:f,img,audio:f.type.startsWith('audio/')});}
   SET.forEach((id,i)=>$(id).value=p.settings[i]);size();
   if(p.song){song=p.song;music.src=URL.createObjectURL(song);$('a1').textContent=song.name;}
-  lut=p.lut||null;load(p.state);sel=cur=0;picked=new Set([0]);seek(0);render();$('msg').textContent='Your last project was restored.';
+  lut=p.lut||null;past=p.past||[];future=p.future||[];load(p.state);sel=cur=0;picked=new Set([0]);seek(0);render();$('msg').textContent='Your last project was restored.';
 }
 $('fresh').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to erase';return;}
   clearInterval(timer);await tx('readwrite',s=>s.delete('now'));location.reload();};
