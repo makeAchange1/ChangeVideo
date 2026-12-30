@@ -28,6 +28,8 @@ Browser video editor. No build step and no server code.
 - assets/ - app icon (SVG, PNG, ICO)
 - js/session.js - resume session, animation preview, touch-safe sliders
 - js/compat.js, js/fixes.js - Safari fallback and limitation fixes
+- js/final.js - lighter playback and AI voiceover
+- js/simple.js, css/simple.css - simplified layout
 - vendor/bootstrap/ - Bootstrap 5.3.3 (MIT licence)
 
 ## Run locally

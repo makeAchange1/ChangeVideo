@@ -4,11 +4,11 @@ const say=t=>$('msg').textContent=t,btn=(id,t)=>`<button type="button" class="bt
 
 // ---- Fast export: keep pitch at any speed, and apply the noise gate ----
 // Time-stretch by overlapping short windows, picking the offset that lines up best with the previous one
-function stretch(data,rate){
-  const N=2048,H=512,S=256,out=new Float32Array(Math.ceil(data.length/rate)),weight=new Float32Array(out.length);
+function stretch(data,rate,length=Math.ceil(data.length/rate),position=n=>n*512*rate){
+  const N=2048,H=512,S=256,out=new Float32Array(length),weight=new Float32Array(out.length);
   const win=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));let prev=0;
   for(let o=0,n=0;o<out.length;o+=H,n++){
-    const target=Math.round(n*H*rate);let best=target;
+    const target=Math.round(position(n));let best=target;
     if(n){const want=prev+H;let top=-Infinity;
       for(let c_=Math.max(0,target-S);c_<=target+S;c_+=4){let score=0;for(let i=0;i<N-H;i+=8)score+=(data[c_+i]||0)*(data[want+i]||0);if(score>top){top=score;best=c_;}}}
     for(let i=0;i<N&&o+i<out.length;i++){out[o+i]+=(data[best+i]||0)*win[i];weight[o+i]+=win[i];}
@@ -22,6 +22,7 @@ function gate(data,rate,threshold){
   for(let at_=0;at_<data.length;at_+=step){const end=Math.min(data.length,at_+step);let e=0;for(let i=at_;i<end;i++)e+=data[i]*data[i];
     const want=Math.sqrt(e/(end-at_))<threshold?.1:1;for(let i=at_;i<end;i++){gain+=(want-gain)*.005;data[i]*=gain;}}
 }
+window.stretchAudio=(data,length,position)=>stretch(data,1,length,position);
 window.shapeAudio=(ctx,buffer,offset,duration,speed)=>{
   const sr=buffer.sampleRate,from=Math.floor(offset*sr),to=Math.min(buffer.length,Math.ceil((offset+duration)*sr)),channels=[];
   for(let ch=0;ch<buffer.numberOfChannels;ch++){let d=buffer.getChannelData(ch).slice(from,to);if(Math.abs(speed-1)>.01)d=stretch(d,speed);

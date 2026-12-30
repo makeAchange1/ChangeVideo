@@ -1,0 +1,19 @@
+body{font-size:14px}
+#fx>h2,#fx summary{display:none}#fx b{display:block;margin:6px 0 2px}.scale b{display:inline;margin:0}
+.chips{display:flex;gap:6px;overflow-x:auto;position:sticky;top:-8px;background:var(--card);padding:4px 0 8px;z-index:4;scrollbar-width:none}
+.chips button{flex:none;border:0;border-radius:99px;padding:6px 14px;background:#222229;color:#bbb;font-size:13px}.chips button.on{background:var(--accent);color:#fff}
+.grp{display:none}.grp.on{display:block}.grp>button{margin:0 6px 6px 0}.grp>label{margin-bottom:10px}.grp details{display:block}
+#fx fieldset{margin:0;padding:0}#sheet_close{display:none}
+#time-panel h2{display:none}#time-panel .bar{margin-top:0}#extra{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}#extra[hidden]{display:none}
+.bar .btn{border-radius:10px}#play{min-width:96px;border-radius:99px}
+@media(min-width:700px){#ui{grid-template-columns:84px 320px minmax(0,1fr);grid-template-areas:"rail fx mon" "time time time"}#fx{max-height:58vh}canvas{max-height:46vh}}
+@media(max-width:699px){
+  header b.brand{font-size:16px}header .me-auto~.btn{padding:6px 10px;min-height:36px}
+  #ui{grid-template-areas:"mon" "time"}#mon{position:static}#f_back,#f_next{display:none}
+  #fx{display:none;position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));max-height:44dvh;overflow:auto;z-index:19;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px #000a}
+  body.sheet-open #fx{display:block}body.sheet-open{padding-bottom:calc(44dvh + 80px)}
+  #sheet_close{display:block;margin-left:auto;background:none;border:0;color:var(--accent);font-weight:700;padding:2px 6px}
+  .chips{top:-12px}#time-panel .bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#time-panel .bar .btn{flex:none}
+}
+@media(max-width:699px){#rail{overflow:visible;gap:3px}#rail button{flex:1 1 0;min-width:0;padding:8px 0;font-size:10px}#time-panel{padding:8px}#time-panel .bar{gap:3px}#time-panel .bar .btn{padding:6px 8px;font-size:13px}}
+#count{font-size:12px;color:#888;font-weight:400}
